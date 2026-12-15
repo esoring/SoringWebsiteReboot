@@ -1,0 +1,541 @@
+/* ==========================================================
+   Familie Soring – Grund-Stylesheet
+   Farben und Abstände werden zentral über die Variablen
+   in :root gesteuert. Hier lässt sich das Design anpassen.
+   ========================================================== */
+
+:root {
+  --farbe-hintergrund: #faf7f2;
+  --farbe-flaeche: #ffffff;
+  --farbe-text: #2b2b2b;
+  --farbe-text-hell: #6b6660;
+  --farbe-akzent: #2f6b4f;        /* Waldgrün */
+  --farbe-akzent-dunkel: #234f3b;
+  --farbe-akzent-hell: #e4efe8;
+  --farbe-warm: #c8794a;          /* Terrakotta */
+  --farbe-rand: #e7e1d8;
+
+  --schrift-text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --schrift-titel: Georgia, "Times New Roman", serif;
+
+  --radius: 12px;
+  --schatten: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --breite: 1100px;
+}
+
+/* ---------- Grundlagen ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--schrift-text);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--farbe-text);
+  background: var(--farbe-hintergrund);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3 {
+  font-family: var(--schrift-titel);
+  line-height: 1.25;
+  color: var(--farbe-akzent-dunkel);
+  margin: 0 0 0.6em;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3rem); }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); }
+h3 { font-size: 1.25rem; }
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--farbe-akzent);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--farbe-akzent-dunkel);
+}
+
+:focus-visible {
+  outline: 3px solid var(--farbe-warm);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--breite);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.sprunglink {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--farbe-akzent);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+
+.sprunglink:focus {
+  left: 1rem;
+}
+
+/* ---------- Kopfbereich & Navigation ---------- */
+
+.kopf {
+  background: var(--farbe-flaeche);
+  border-bottom: 1px solid var(--farbe-rand);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.kopf .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.logo {
+  font-family: var(--schrift-titel);
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--farbe-akzent-dunkel);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-zeichen {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--farbe-akzent);
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.navigation ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.navigation a {
+  display: block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--farbe-text);
+  font-weight: 500;
+}
+
+.navigation a:hover {
+  background: var(--farbe-akzent-hell);
+  color: var(--farbe-akzent-dunkel);
+}
+
+.navigation a[aria-current="page"] {
+  background: var(--farbe-akzent);
+  color: #fff;
+}
+
+/* ---------- Begrüßungsbereich (Hero) ---------- */
+
+.hero {
+  background:
+    linear-gradient(135deg, rgba(47, 107, 79, 0.92), rgba(35, 79, 59, 0.92)),
+    var(--farbe-akzent);
+  color: #fff;
+  padding: 5rem 0 4.5rem;
+  text-align: center;
+}
+
+.hero h1 {
+  color: #fff;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  max-width: 40rem;
+  margin: 0 auto 1.75rem;
+  opacity: 0.95;
+}
+
+.seitenkopf {
+  background: var(--farbe-akzent-hell);
+  padding: 3rem 0 2.5rem;
+  border-bottom: 1px solid var(--farbe-rand);
+}
+
+.seitenkopf p {
+  color: var(--farbe-text-hell);
+  max-width: 42rem;
+  margin: 0;
+}
+
+/* ---------- Schaltflächen ---------- */
+
+.knopf {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  background: var(--farbe-warm);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.knopf:hover {
+  background: #b06538;
+  color: #fff;
+}
+
+.knopf-hell {
+  background: #fff;
+  color: var(--farbe-akzent-dunkel);
+}
+
+.knopf-hell:hover {
+  background: var(--farbe-akzent-hell);
+  color: var(--farbe-akzent-dunkel);
+}
+
+/* ---------- Abschnitte ---------- */
+
+.abschnitt {
+  padding: 3.5rem 0;
+}
+
+.abschnitt-grau {
+  background: var(--farbe-flaeche);
+  border-top: 1px solid var(--farbe-rand);
+  border-bottom: 1px solid var(--farbe-rand);
+}
+
+.abschnitt-titel {
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.abschnitt-titel p {
+  color: var(--farbe-text-hell);
+  margin: 0;
+}
+
+.text-schmal {
+  max-width: 46rem;
+}
+
+/* ---------- Raster & Karten ---------- */
+
+.raster {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.karte {
+  background: var(--farbe-flaeche);
+  border: 1px solid var(--farbe-rand);
+  border-radius: var(--radius);
+  box-shadow: var(--schatten);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.karte p:last-child {
+  margin-bottom: 0;
+}
+
+.karte .mehr {
+  margin-top: auto;
+  font-weight: 600;
+}
+
+.karte-symbol {
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+/* Familienmitglieder */
+
+.person {
+  text-align: center;
+  align-items: center;
+}
+
+.person-bild {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
+
+/* Platzhalter mit Initialen, solange noch kein Foto vorhanden ist */
+.person-initialen {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+  background: var(--farbe-akzent-hell);
+  color: var(--farbe-akzent-dunkel);
+  font-family: var(--schrift-titel);
+  font-size: 2.25rem;
+  font-weight: bold;
+}
+
+.person-rolle {
+  color: var(--farbe-warm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Neuigkeiten ---------- */
+
+.beitrag {
+  border-left: 4px solid var(--farbe-warm);
+}
+
+.datum {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--farbe-text-hell);
+  margin-bottom: 0.35rem;
+}
+
+/* ---------- Fotogalerie ---------- */
+
+.galerie {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.galerie figure {
+  margin: 0;
+  background: var(--farbe-flaeche);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--farbe-rand);
+  box-shadow: var(--schatten);
+}
+
+.galerie img,
+.foto-platzhalter {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.foto-platzhalter {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--farbe-akzent-hell), #f3e6dc);
+  color: var(--farbe-text-hell);
+  font-size: 2.5rem;
+}
+
+.galerie figcaption {
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- Termine ---------- */
+
+.terminliste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.termin {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  background: var(--farbe-flaeche);
+  border: 1px solid var(--farbe-rand);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  box-shadow: var(--schatten);
+}
+
+.termin-datum {
+  flex-shrink: 0;
+  width: 4.5rem;
+  text-align: center;
+  background: var(--farbe-akzent);
+  color: #fff;
+  border-radius: 10px;
+  padding: 0.5rem 0;
+  line-height: 1.2;
+}
+
+.termin-datum .tag {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.termin-datum .monat {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.termin h3 {
+  margin-bottom: 0.2rem;
+}
+
+.termin p {
+  margin: 0;
+  color: var(--farbe-text-hell);
+}
+
+/* ---------- Formular ---------- */
+
+.formular {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.formular label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.formular input,
+.formular textarea {
+  width: 100%;
+  font: inherit;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--farbe-rand);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.formular input:focus,
+.formular textarea:focus {
+  border-color: var(--farbe-akzent);
+  outline: 2px solid var(--farbe-akzent-hell);
+}
+
+.formular textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.hinweis {
+  font-size: 0.9rem;
+  color: var(--farbe-text-hell);
+}
+
+/* ---------- Fußbereich ---------- */
+
+.fuss {
+  background: var(--farbe-akzent-dunkel);
+  color: #dfe9e3;
+  padding: 2rem 0;
+  font-size: 0.95rem;
+}
+
+.fuss .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.fuss p {
+  margin: 0;
+}
+
+.fuss a {
+  color: #fff;
+}
+
+.fuss ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.25rem;
+}
+
+/* ---------- Kleine Bildschirme ---------- */
+
+@media (max-width: 640px) {
+  .kopf {
+    position: static;
+  }
+
+  .kopf .container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero {
+    padding: 3.5rem 0 3rem;
+  }
+
+  .abschnitt {
+    padding: 2.5rem 0;
+  }
+}
+
+/* Weniger Bewegung für Menschen, die das im System eingestellt haben */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

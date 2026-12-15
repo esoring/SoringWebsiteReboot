@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt – Familie Soring</title>
+  <meta name="description" content="So erreichen Sie die Familie Soring.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <div class="container">
+      <a class="logo" href="index.html"><span class="logo-zeichen" aria-hidden="true">S</span>Familie Soring</a>
+      <nav class="navigation" aria-label="Hauptmenü">
+        <ul>
+          <li><a href="index.html">Startseite</a></li>
+          <li><a href="familie.html">Unsere Familie</a></li>
+          <li><a href="fotos.html">Fotos</a></li>
+          <li><a href="termine.html">Termine</a></li>
+          <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="seitenkopf">
+      <div class="container">
+        <h1>Kontakt</h1>
+        <p>Wir freuen uns über Nachrichten von Verwandten und Freunden.</p>
+      </div>
+    </section>
+
+    <section class="abschnitt">
+      <div class="container text-schmal">
+        <h2>Schreiben Sie uns</h2>
+        <p>Am einfachsten erreichen Sie uns per E-Mail an <a href="mailto:info@familie-soring.de">info@familie-soring.de</a>.</p>
+
+        <!--
+          Hinweis: Ein HTML-Formular kann ohne Server-Skript keine Nachrichten verschicken.
+          Das Formular wird erst aktiv, wenn beim Webhoster ein Formular-Skript
+          (z. B. PHP) eingerichtet und unten bei "action" eingetragen ist.
+          Bis dahin öffnet "Absenden" das E-Mail-Programm.
+        -->
+        <form class="formular" action="mailto:info@familie-soring.de" method="post" enctype="text/plain">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="email">E-Mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div>
+            <label for="nachricht">Nachricht</label>
+            <textarea id="nachricht" name="nachricht" required></textarea>
+          </div>
+          <div>
+            <button class="knopf" type="submit">Absenden</button>
+          </div>
+          <p class="hinweis">Ihre Angaben verwenden wir nur, um Ihre Nachricht zu beantworten. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <div class="container">
+      <p>&copy; 2026 Familie Soring</p>
+      <ul>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
