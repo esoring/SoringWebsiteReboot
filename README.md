@@ -29,6 +29,10 @@ bilder/           Ablage für Fotos
 - **Menü:** Kopf- und Fußbereich stehen auf jeder Seite. Bei Änderungen am Menü
   alle Seiten anpassen.
 
-## Hochladen
+## Veröffentlichen
 
-Alle Dateien und Ordner per FTP/SFTP in das Hauptverzeichnis des Webspaces kopieren.
+Die Website läuft über GitHub Pages, die Domain bleibt bei GMX.
+Schritt für Schritt: siehe [ANLEITUNG-LIVE-SCHALTEN.md](ANLEITUNG-LIVE-SCHALTEN.md).
+
+- `CNAME` enthält die eigene Domain für GitHub Pages.
+- `.nojekyll` sorgt dafür, dass GitHub die Dateien unverändert ausliefert.
